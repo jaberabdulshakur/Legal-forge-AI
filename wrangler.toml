@@ -1,0 +1,8 @@
+name = "jaber-forge-ai"
+main = "worker/index.js"
+compatibility_date = "2026-12-23"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://jaberabdulshakur.github.io"
+OPENAI_MODEL = "gpt-6-luna"
