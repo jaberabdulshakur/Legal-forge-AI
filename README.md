@@ -1,31 +1,29 @@
 # Jaber Forge
 
-**A premium dark legal workspace for a worldwide audience.**
+**A responsive legal workspace for a worldwide audience.**
 
-Jaber Forge is an early browser-based prototype for organising legal work.
+Jaber Forge is an independent legal-work support prototype. It includes a browser-based contract checklist, document outline builder, locally saved drafts, and an optional OpenAI-powered assistant through a separate secure backend.
 
-## Current features
+## Current capabilities
 
-- Contract checklist scanner using transparent keyword matching.
-- First-draft outlines for service agreements, mutual NDAs, employment agreements, demand letters, privacy policy outlines and legal research memos.
-- Research checklist builder for structuring legal questions.
-- Local document saving in the browser, plus copy and text-file download.
-- Responsive dark interface for desktop and mobile.
+- Responsive ivory, champagne-gold and emerald interface for mobile and desktop.
+- Heuristic contract checklist scan (keyword-based; not a legal opinion).
+- First-draft outlines for common document types.
+- Local browser saving, copy and text-file download.
+- AI assistant interface for legal information, contract analysis and drafting when the Cloudflare Worker backend is configured.
 
-## Run it
+## Hosting and AI architecture
 
-Open [index.html](./index.html) in a modern browser. No build step or external dependency is required.
+The website is hosted as static files on GitHub Pages. GitHub Pages cannot safely hold an OpenAI API key or run a private backend. The separate Cloudflare Worker in `worker/index.js` calls the OpenAI Responses API. The API key must be added as an encrypted Cloudflare Worker secret named `OPENAI_API_KEY`; never put it in this repository or browser code.
 
-## Important limitations
+See [AI-SETUP.md](./AI-SETUP.md) for deployment steps. After deploying the Worker, open the Legal Assistant page on the website and save the Worker URL in the service-address field.
 
-This is **not a live AI legal service** and does not provide legal advice. The contract scanner uses simple keyword heuristics; it does not interpret clauses or determine legal compliance. Document templates are generic starting points and must be adapted to the facts and laws of the relevant jurisdiction. The research assistant does not search legal databases or the web.
+## Important limitations and safety
 
-There are currently no user accounts, server-side storage, cloud synchronisation, live AI model, or verified legal database. Saved work stays in the browser's local storage on the device.
+AI output may be incorrect, incomplete, or out of date. Verify all legal authorities and important conclusions against reliable, current sources. Identify the relevant jurisdiction and have a qualified lawyer review important decisions and documents. This tool is not a law firm, does not provide legal advice, and does not create a lawyer-client relationship.
 
-Do not enter confidential, privileged, personal or commercially sensitive information. Consult a qualified lawyer in the relevant jurisdiction before relying on legal documents or decisions.
+Do not submit confidential, privileged, personal, or commercially sensitive information unless you have assessed the service's privacy, security, data-retention, and professional obligations. OpenAI API usage is billed separately from ChatGPT subscriptions. Set an API budget and configure Cloudflare rate limiting before making the public AI endpoint available.
 
-Jaber Forge is an independent prototype, not a law firm, and does not create a lawyer-client relationship.
+## Run locally
 
-## Hosting
-
-The site is configured for GitHub Pages from the `main` branch and repository root.
+Open `index.html` in a modern browser for the non-AI prototype. The AI features require the separately deployed Cloudflare Worker and a configured API key.
