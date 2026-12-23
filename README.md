@@ -25,3 +25,7 @@ There are currently no user accounts, server-side storage, cloud synchronisation
 Do not enter confidential, privileged, personal or commercially sensitive information. Consult a qualified lawyer in the relevant jurisdiction before relying on legal documents or decisions.
 
 Jaber Forge is an independent prototype, not a law firm, and does not create a lawyer-client relationship.
+
+## Hosting
+
+The site is configured for GitHub Pages from the `main` branch and repository root.
